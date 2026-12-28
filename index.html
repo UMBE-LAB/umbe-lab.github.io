@@ -220,7 +220,7 @@ nav a[aria-current]{color:var(--sky);text-decoration:underline;text-underline-of
 .universe-heading {text-align:center; margin:clamp(24px,4.5vw,44px) auto 0}
 .universe-heading h1 {font-size:clamp(2.6rem,6vw,4.25rem); margin-bottom:.55rem}
 .universe-heading p:last-child {color:var(--muted); margin:0}
-.universe-map {position:relative; height:clamp(275px,40vw,330px); margin:.5rem 0}
+.universe-map {position:relative; height:clamp(20rem,42vw,22rem); margin:1rem 0}
 .universe-map canvas {position:absolute; inset:0; width:100%; height:100%; pointer-events:none}
 .universe-dao {
   position:absolute; left:50%; top:50%; transform:translate(-50%,-50%);
@@ -236,9 +236,20 @@ nav a[aria-current]{color:var(--sky);text-decoration:underline;text-underline-of
 .universe-map button:nth-of-type(2) {left:80%; top:26%}
 .universe-map button:nth-of-type(3) {left:80%; top:74%}
 .universe-map button:nth-of-type(4) {left:20%; top:74%}
+.principle-label {
+  display:flex; align-items:center; justify-content:center; gap:.45rem; margin-bottom:.45rem;
+}
+.principle-step {
+  display:inline-grid; place-items:center; flex:none; width:1.36rem; height:1.36rem;
+  font:600 .79rem/1 var(--sans); font-variant-numeric:tabular-nums;
+  color:var(--brand); border:1px solid #72d4ff80; border-radius:50%;
+}
+.universe-map button[aria-pressed="true"] .principle-step {
+  color:var(--ember); border-color:currentColor; background:#ffac6212;
+}
 .universe-map b {
-  display:block; font:500 clamp(1.2rem,3vw,1.8rem)/1.36 var(--brush);
-  color:var(--ink); letter-spacing:.055em; margin-bottom:.45rem;
+  font:500 clamp(1.2rem,3vw,1.8rem)/1.36 var(--brush);
+  color:var(--ink); letter-spacing:.055em;
 }
 .universe-map button:is(:hover,:focus-visible) b {color:var(--brand)}
 .universe-map button[aria-pressed="true"],.universe-map button[aria-pressed="true"] b {color:var(--ember)}
@@ -259,14 +270,19 @@ nav a[aria-current]{color:var(--sky);text-decoration:underline;text-underline-of
 .universe-readings cite {display:block; font-size:.9rem; font-style:normal; padding:.3rem 0}
 @media(max-width:600px) {
   .universe-byline {font-size:.82rem; padding:.65rem 0}
-  .universe-map {height:288px}
+  .universe-map {height:21rem}
+  .principle-label {gap:.29rem}
+  .principle-step {width:1.13rem; height:1.13rem; font-size:.72rem}
   .universe-dao {font-size:clamp(35px,10vw,48px)}
   .universe-map button {width:47%; font-size:clamp(.8rem,3.4vw,.92rem); min-height:78px}
   .universe-map b {font-size:clamp(1.03rem,4.9vw,1.35rem); letter-spacing:.025em}
-  .universe-map button:nth-of-type(1) {left:24%; top:19%}
-  .universe-map button:nth-of-type(2) {left:76%; top:19%}
-  .universe-map button:nth-of-type(3) {left:76%; top:81%}
-  .universe-map button:nth-of-type(4) {left:24%; top:81%}
+  .universe-map button:nth-of-type(1) {left:24%; top:21%}
+  .universe-map button:nth-of-type(2) {left:76%; top:21%}
+  .universe-map button:nth-of-type(3) {left:76%; top:79%}
+  .universe-map button:nth-of-type(4) {left:24%; top:79%}
+}
+@media(max-width:380px) {
+  .universe-map button {display:flex; flex-direction:column; align-items:center}
 }
 
 </style>
@@ -295,20 +311,20 @@ nav a[aria-current]{color:var(--sky);text-decoration:underline;text-underline-of
     <p>Four questions that guide my science</p>
   </header>
 
-  <div class="universe-map" role="group" aria-label="Four questions about scientific inquiry" hidden>
+  <div class="universe-map" role="group" aria-label="The cycle of scientific discovery. Follow the four questions clockwise from 1 to 4, then return to 1." hidden>
     <canvas aria-hidden="true"></canvas>
     <span class="universe-dao" lang="zh-Hans">道</span>
     <button type="button" aria-controls="u-recurrence" aria-pressed="true">
-      <b lang="zh-Hans">观复以知常</b>What recurs?
+      <span class="principle-label"><span class="principle-step">1</span> <b lang="zh-Hans">观复以知常</b></span>What recurs?
     </button>
     <button type="button" aria-controls="u-transfer" aria-pressed="false">
-      <b lang="zh-Hans">由此以通彼</b>What transfers?
+      <span class="principle-label"><span class="principle-step">2</span> <b lang="zh-Hans">由此以通彼</b></span>What transfers?
     </button>
     <button type="button" aria-controls="u-conditions" aria-pressed="false">
-      <b lang="zh-Hans">明其所待</b>What does it depend on?
+      <span class="principle-label"><span class="principle-step">3</span> <b lang="zh-Hans">明其所待</b></span>What does it depend on?
     </button>
     <button type="button" aria-controls="u-limits" aria-pressed="false">
-      <b lang="zh-Hans">知其所止</b>Where are the limits?
+      <span class="principle-label"><span class="principle-step">4</span> <b lang="zh-Hans">知其所止</b></span>Where are the limits?
     </button>
   </div>
 
@@ -622,13 +638,14 @@ document.querySelectorAll('[data-figure-download]').forEach(link => {
       ctx.setLineDash([]);
     }
 
-    choices.forEach(button => {
-      const box = button.getBoundingClientRect();
+    const boxes = choices.map(button => button.getBoundingClientRect());
+    choices.forEach((button, i) => {
+      const box = boxes[i];
       const x = box.left + box.width / 2 - left, y = box.top + box.height / 2 - top;
       const angle = Math.atan2(y - cy, x - cx);
       const startX = cx + Math.cos(angle) * radius, startY = cy + Math.sin(angle) * radius;
       const endX = compact ? x : x - Math.sign(x - cx) * Math.min(110, box.width * .48);
-      const endY = compact ? y - Math.sign(y - cy) * box.height / 2 : y;
+      const endY = compact ? y - Math.sign(y - cy) * (box.height / 2 + 4) : y;
       const active = button.getAttribute('aria-pressed') === 'true';
       const ink = active ? amber : blue;
       ctx.beginPath();
@@ -642,6 +659,44 @@ document.querySelectorAll('[data-figure-download]').forEach(link => {
         stroke(ink, 1, .78);
       }
     });
+
+    // The screen's y-axis points down. A clockwise edge bows out toward its local -y.
+    function cycleArrow(x1, y1, x2, y2, bend, active) {
+      const half = Math.hypot(x2 - x1, y2 - y1) / 2;
+      if (half < 9) return;
+      const ink = active ? amber : blue;
+      const wing = compact ? 3.6 : 4.4;
+      ctx.save();
+      ctx.translate((x1 + x2) / 2, (y1 + y2) / 2);
+      ctx.rotate(Math.atan2(y2 - y1, x2 - x1));
+      const wash = ctx.createLinearGradient(-half, 0, half, 0);
+      wash.addColorStop(0, ink + '4d');
+      wash.addColorStop(.5, ink + 'bb');
+      wash.addColorStop(1, ink + '4d');
+      ctx.beginPath();
+      ctx.moveTo(-half, 0);
+      ctx.quadraticCurveTo(0, -2 * bend, half, 0);
+      stroke(wash, 1.2, active ? 1 : .84);
+      ctx.lineJoin = 'round';
+      ctx.beginPath();
+      ctx.moveTo(-wing, -bend - wing);
+      ctx.lineTo(wing * .65, -bend);
+      ctx.lineTo(-wing, -bend + wing);
+      stroke(ink, 1.75, active ? .98 : .84);
+      ctx.restore();
+    }
+
+    // Leave space outside both rows for the arrows, including when a question wraps.
+    const above = Math.min(boxes[0].top, boxes[1].top) - top - 9;
+    const below = Math.max(boxes[2].bottom, boxes[3].bottom) - top + 9;
+    const dx = width * (compact ? .19 : .205);
+    const side = width * (compact ? .32 : .34);
+    const bend = width * (compact ? .06 : .035);
+    const selected = choices.findIndex(button => button.getAttribute('aria-pressed') === 'true');
+    cycleArrow(cx - dx, above, cx + dx, above, Math.max(0, above - 9), selected === 0);
+    cycleArrow(cx + side, boxes[1].bottom - top + 10, cx + side, boxes[2].top - top - 10, bend, selected === 1);
+    cycleArrow(cx + dx, below, cx - dx, below, Math.max(0, height - below - 9), selected === 2);
+    cycleArrow(cx - side, boxes[3].top - top - 10, cx - side, boxes[0].bottom - top + 10, bend, selected === 3);
 
     // Layer tapering brush strokes around the central character.
     dot(cx, cy, radius * .98, '#142139');
@@ -670,8 +725,10 @@ document.querySelectorAll('[data-figure-download]').forEach(link => {
   choices.forEach(button => button.addEventListener('click', () => choose(button)));
   map.hidden = false;
   choose(choices[0]);
-  if ('ResizeObserver' in window) new ResizeObserver(drawCompass).observe(map);
-  else window.addEventListener('resize', drawCompass);
+  if ('ResizeObserver' in window) {
+    const observer = new ResizeObserver(drawCompass);
+    [map, ...choices].forEach(element => observer.observe(element));
+  } else window.addEventListener('resize', drawCompass);
   window.addEventListener('load', drawCompass, {once:true});
   window.addEventListener('hashchange', drawCompass);
 })();
