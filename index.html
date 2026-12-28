@@ -89,7 +89,7 @@ h2{font-size:clamp(26px,3.75cqw,42px)}
 .dao-art{position:absolute;inset:0;overflow:hidden;z-index:-1;mask-image:linear-gradient(90deg,transparent 14%,#000 62%)}
 .dao-art>div{position:absolute;top:50%;left:76%;translate:-50% -50%;width:clamp(160px,22cqw,239px);aspect-ratio:1;display:grid;place-items:center;color:#a9f4d8;container-type:inline-size}
 .dao-art svg{width:100%;height:100%;position:absolute;inset:0;overflow:visible}
-.dao-art span{font:400 44cqw/1 KaiTi,STKaiti,DFKai-SB,"Noto Serif CJK TC",serif}
+.dao-art span{font:400 44cqw/1 KaiTi,"Kaiti SC",STKaiti,"Noto Serif CJK SC",SimSun,serif}
 .lower{border-top:1px solid var(--rule);padding:17px 0;color:var(--quiet)}
 .lower summary{display:flex;align-items:baseline;justify-content:space-between;list-style:none;color:var(--paper);font:600 clamp(21px,2.5cqw,26px)/1.3 var(--headline);letter-spacing:-.02em}
 :is(.lower,.collab-info) summary::-webkit-details-marker{display:none}
@@ -206,7 +206,7 @@ nav a[aria-current]{color:var(--sky);text-decoration:underline;text-underline-of
 /* A shareable reading view. Returning to a lab section restores the homepage. */
 #my-universe:not(:target), #my-universe:target ~ #home {display:none}
 #my-universe {
-  --brush:"Kaiti TC","KaiTi","STKaiti","Songti TC","PMingLiU",serif;
+  --brush:KaiTi,"Kaiti SC",STKaiti,"Noto Serif CJK SC",SimSun,serif;
   max-width:880px; margin:auto; padding:0 0 clamp(32px,6vw,74px); min-height:80vh;
 }
 .universe-byline {
@@ -290,92 +290,92 @@ nav a[aria-current]{color:var(--sky);text-decoration:underline;text-underline-of
     <span>Liangzhu Leon Wang</span>
   </div>
   <header class="universe-heading">
-    <p class="universe-zh" lang="zh-Hant">我的科學世界</p>
+    <p class="universe-zh" lang="zh-Hans">我的科学世界</p>
     <h1 id="universe-heading">My Universe</h1>
     <p>Four questions that guide my science</p>
   </header>
 
   <div class="universe-map" role="group" aria-label="Four questions about scientific inquiry" hidden>
     <canvas aria-hidden="true"></canvas>
-    <span class="universe-dao" lang="zh-Hant">道</span>
+    <span class="universe-dao" lang="zh-Hans">道</span>
     <button type="button" aria-controls="u-recurrence" aria-pressed="true">
-      <b lang="zh-Hant">觀復以知常</b>What recurs?
+      <b lang="zh-Hans">观复以知常</b>What recurs?
     </button>
     <button type="button" aria-controls="u-transfer" aria-pressed="false">
-      <b lang="zh-Hant">由此以通彼</b>What transfers?
+      <b lang="zh-Hans">由此以通彼</b>What transfers?
     </button>
     <button type="button" aria-controls="u-conditions" aria-pressed="false">
-      <b lang="zh-Hant">明其所待</b>What does it depend on?
+      <b lang="zh-Hans">明其所待</b>What does it depend on?
     </button>
     <button type="button" aria-controls="u-limits" aria-pressed="false">
-      <b lang="zh-Hant">知其所止</b>Where are the limits?
+      <b lang="zh-Hans">知其所止</b>Where are the limits?
     </button>
   </div>
 
   <div class="universe-readings" aria-live="polite">
     <section id="u-recurrence">
-      <p class="universe-zh" lang="zh-Hant">觀復以知常</p>
+      <p class="universe-zh" lang="zh-Hans">观复以知常</p>
       <h2>Which patterns return with the wind?</h2>
       <p>Imagine walking down a city street and feeling a stronger wind at the corner than halfway down the block. One gust makes me curious. When the wind blows from that direction again, does the same pattern return?</p>
       <details>
-        <summary>Classical parallels <span lang="zh-Hant">古典對讀</span></summary>
+        <summary>Classical parallels <span lang="zh-Hans">古典对读</span></summary>
         <p>I bring these four questions together in a modern reading of the classics. Here I take inspiration from the idea of observing what returns.</p>
         <blockquote>
-          <p lang="zh-Hant">「萬物並作，吾以觀復。」<br>「復命曰常，知常曰明。」</p>
+          <p lang="zh-Hans">“万物并作，吾以观复。”<br>“复命曰常，知常曰明。”</p>
           <p>I observe what returns. Recognizing what endures brings clarity.</p>
-          <cite><a href="https://www.chineseclassic.com/LauTzu/LaoTzu_wongbee/ch16.htm" target="_blank" rel="noopener noreferrer"><span lang="zh-Hant">《道德經》第十六章</span> · Daodejing, ch. 16 ↗</a></cite>
+          <cite><a href="https://www.chineseclassic.com/LauTzu/LaoTzu_wongbee/ch16.htm" target="_blank" rel="noopener noreferrer"><span lang="zh-Hans">《道德经》第十六章</span> · Daodejing, ch.&nbsp;16</a></cite>
         </blockquote>
       </details>
     </section>
     <section id="u-transfer">
-      <p class="universe-zh" lang="zh-Hant">由此以通彼</p>
+      <p class="universe-zh" lang="zh-Hans">由此以通彼</p>
       <h2>What can one city teach us about another?</h2>
       <p>For me, the test of understanding is whether I can make a prediction in a place I have yet to study. On a similar street in another city, will the wind also be stronger at the corner?</p>
       <details>
-        <summary>Classical parallels <span lang="zh-Hant">古典對讀</span></summary>
+        <summary>Classical parallels <span lang="zh-Hans">古典对读</span></summary>
         <p>In my reading, the relationship between “this” and “that” invites a question about what connects two different places.</p>
         <blockquote>
-          <p lang="zh-Hant">「彼出於是，是亦因彼。」</p>
+          <p lang="zh-Hans">“彼出于是，是亦因彼。”</p>
           <p>“That” and “this” depend on each other.</p>
-          <cite><a href="https://zh.wikisource.org/wiki/莊子/齊物論" target="_blank" rel="noopener noreferrer"><span lang="zh-Hant">《莊子·齊物論》</span> · Zhuangzi, ch. 2 ↗</a></cite>
+          <cite><a href="https://zh.wikisource.org/wiki/莊子/齊物論" target="_blank" rel="noopener noreferrer"><span lang="zh-Hans">《庄子·齐物论》</span> · Zhuangzi, ch.&nbsp;2</a></cite>
         </blockquote>
       </details>
     </section>
     <section id="u-conditions">
-      <p class="universe-zh" lang="zh-Hant">明其所待</p>
+      <p class="universe-zh" lang="zh-Hans">明其所待</p>
       <h2>What would have to stay the same?</h2>
       <p>Two streets can look alike from above. Before carrying a prediction from one to the other, I ask how it depends on the height of the buildings, the width of the street and the direction of the wind.</p>
       <details>
-        <summary>Classical parallels <span lang="zh-Hant">古典對讀</span></summary>
+        <summary>Classical parallels <span lang="zh-Hans">古典对读</span></summary>
         <p>The image of someone riding the wind reminds me to name the conditions that make a prediction possible.</p>
         <blockquote>
-          <p lang="zh-Hant">「猶有所待者也。」</p>
+          <p lang="zh-Hans">“犹有所待者也。”</p>
           <p>Even Liezi, who could ride the wind, depended on the wind.</p>
-          <cite><a href="https://zh.wikisource.org/wiki/莊子/逍遙遊" target="_blank" rel="noopener noreferrer"><span lang="zh-Hant">《莊子·逍遙遊》</span> · Zhuangzi, ch. 1 ↗</a></cite>
+          <cite><a href="https://zh.wikisource.org/wiki/莊子/逍遙遊" target="_blank" rel="noopener noreferrer"><span lang="zh-Hans">《庄子·逍遥游》</span> · Zhuangzi, ch.&nbsp;1</a></cite>
         </blockquote>
       </details>
     </section>
     <section id="u-limits">
-      <p class="universe-zh" lang="zh-Hant">知其所止</p>
+      <p class="universe-zh" lang="zh-Hans">知其所止</p>
       <h2>How far can I trust a prediction?</h2>
       <p>The evidence may tell me where the wind picks up without telling me by how much. I see the boundary of what I know as a guide to what I should measure next.</p>
       <details>
-        <summary>Classical parallels <span lang="zh-Hant">古典對讀</span></summary>
+        <summary>Classical parallels <span lang="zh-Hans">古典对读</span></summary>
         <p>I read these passages together as reflections on the limits of knowledge, restraint in action and the standards that guide us.</p>
         <blockquote>
-          <p lang="zh-Hant">「知止其所不知，至矣。」</p>
+          <p lang="zh-Hans">“知止其所不知，至矣。”</p>
           <p>Recognize the limits of what you know.</p>
-          <cite><a href="https://zh.wikisource.org/wiki/莊子/齊物論" target="_blank" rel="noopener noreferrer"><span lang="zh-Hant">《莊子·齊物論》</span> · Zhuangzi, ch. 2 ↗</a></cite>
+          <cite><a href="https://zh.wikisource.org/wiki/莊子/齊物論" target="_blank" rel="noopener noreferrer"><span lang="zh-Hans">《庄子·齐物论》</span> · Zhuangzi, ch.&nbsp;2</a></cite>
         </blockquote>
         <blockquote>
-          <p lang="zh-Hant">「知止不殆。」</p>
+          <p lang="zh-Hans">“知止不殆。”</p>
           <p>Knowing when to stop helps us avoid danger.</p>
-          <cite><a href="https://www.chineseclassic.com/LauTzu/LaoTzu_wongbee/ch44.htm" target="_blank" rel="noopener noreferrer"><span lang="zh-Hant">《道德經》第四十四章</span> · Daodejing, ch. 44 ↗</a></cite>
+          <cite><a href="https://www.chineseclassic.com/LauTzu/LaoTzu_wongbee/ch44.htm" target="_blank" rel="noopener noreferrer"><span lang="zh-Hans">《道德经》第四十四章</span> · Daodejing, ch.&nbsp;44</a></cite>
         </blockquote>
         <blockquote>
-          <p lang="zh-Hant">「於止，知其所止。」</p>
+          <p lang="zh-Hans">“于止，知其所止。”</p>
           <p>Know where it is fitting to rest.</p>
-          <cite><a href="https://zh.wikisource.org/wiki/禮記/大學" target="_blank" rel="noopener noreferrer"><span lang="zh-Hant">《禮記·大學》</span> · The Great Learning ↗</a></cite>
+          <cite><a href="https://zh.wikisource.org/wiki/禮記/大學" target="_blank" rel="noopener noreferrer"><span lang="zh-Hans">《礼记·大学》</span> · The Great Learning</a></cite>
         </blockquote>
       </details>
     </section>
@@ -460,9 +460,9 @@ nav a[aria-current]{color:var(--sky);text-decoration:underline;text-underline-of
           <path d="M-35 -65C-83 -48 -94 29 -40 62S90 61 73 -15C78 49 14 92 -41 58S-75 -43 -35 -65" fill="currentColor" opacity=".75" stroke="none"/>
           <circle cx="-13" cy="-77" r="3.1" fill="#eac68c" stroke="none"/>
         </svg>
-        <span lang="zh-Hant">道</span>
+        <span lang="zh-Hans">道</span>
       </div></div>
-      <div class="u-text"><p class="kicker" lang="zh-Hant">我的科學世界</p><h3 id="universe-title">My Universe</h3><p>What can one city teach us about another?</p><a href="#my-universe">Explore my philosophy</a></div>
+      <div class="u-text"><p class="kicker" lang="zh-Hans">我的科学世界</p><h3 id="universe-title">My Universe</h3><p>What can one city teach us about another?</p><a href="#my-universe">Explore my philosophy</a></div>
     </section>
   <details class="lower" id="profile">
     <summary>Research profile</summary>
